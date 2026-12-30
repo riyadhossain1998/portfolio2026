@@ -1361,3 +1361,75 @@ img { display: block; max-width: 100%; }
   }
   .nav-menu-toggle span { transition: opacity var(--t-fast); }
 }
+
+/* ============================================
+   WORK MAP
+   The graph above the case study list. Regions are sunk wells on the
+   reading surface; nodes are the wordmark's own node at a larger size.
+   Every state change is carried by stroke weight or opacity as well
+   as colour, like the rest of the site.
+   ============================================ */
+.work-map { max-width: 1160px; margin: 0 auto 88px; display: grid; gap: 20px; }
+.work-map[hidden] { display: none; }
+
+.work-map-intro { max-width: 62ch; color: var(--body); font-size: 1.05rem; line-height: 1.6; }
+
+.work-map-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.work-map-chip {
+  font-family: var(--label); font-size: 0.75rem; letter-spacing: 0.04em;
+  color: var(--ink); background: transparent; border: 1px solid var(--rule);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.work-map-chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+.work-map-stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.work-map-canvas { background: var(--surface); border-radius: 6px; min-width: 0; }
+.work-map-canvas svg { display: block; width: 100%; height: auto; touch-action: none; }
+
+.work-map-card { background: var(--surface); border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.work-map-thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--surface-sunk); }
+.work-map-kind { font-family: var(--label); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--meta); }
+.work-map-title { font-size: 1.5rem; font-weight: 600; line-height: 1.15; color: var(--ink); }
+.work-map-summary { font-size: 0.95rem; line-height: 1.55; color: var(--body); }
+.work-map-regions { display: flex; flex-wrap: wrap; gap: 6px; }
+.work-map-regions span { font-family: var(--label); font-size: 0.7rem; color: var(--mid); border: 1px solid var(--rule-soft); border-radius: 999px; padding: 3px 9px; }
+
+.work-list-title {
+  max-width: 1160px; margin: 0 auto 20px;
+  font-family: var(--label); font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--meta);
+}
+
+/* SVG marks */
+.wm-band { stroke: var(--rule-soft); stroke-opacity: 0.5; stroke-linecap: round; fill: none; }
+.wm-region-fill { fill: var(--surface-sunk); }
+.wm-region-ring { fill: none; stroke: var(--rule-soft); stroke-dasharray: 2 5; }
+.wm-region-label { font-family: var(--label); font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--ink); }
+.wm-region-count { font-family: var(--label); font-size: 11px; fill: var(--meta); }
+.wm-link { stroke: var(--rule); stroke-opacity: 0.55; stroke-width: 1.2; fill: none; }
+.wm-link.is-lit { stroke: var(--accent); stroke-opacity: 1; stroke-width: 2; }
+.wm-node { cursor: pointer; outline: none; }
+.wm-node-ring { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; transition: stroke-width var(--t-fast) var(--ease-out); }
+.wm-node-core { fill: var(--ink); }
+.wm-node text { font-family: var(--label); font-size: 11px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; pointer-events: none; }
+.wm-node.is-active .wm-node-ring { stroke: var(--accent); stroke-width: 3.5; }
+.wm-node:focus-visible .wm-node-ring { stroke: var(--accent); stroke-width: 3.5; stroke-dasharray: 3 2; }
+.is-dim { opacity: 0.2; transition: opacity var(--t-base) var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .work-map-chip:hover { background: var(--surface-sunk); }
+  .work-map-chip[aria-pressed="true"]:hover { background: var(--ink); }
+}
+
+@media (max-width: 860px) {
+  .work-map-stage { grid-template-columns: 1fr; }
+  .work-map-thumb { aspect-ratio: 16 / 9; }
+  .work-map { margin-bottom: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-map-chip, .wm-node-ring, .is-dim { transition: none; }
+}
+/* Unrelated nodes stay readable at rest; regions and lines dim further. */
+.wm-node.is-dim { opacity: 0.4; }

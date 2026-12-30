@@ -67,6 +67,9 @@
     </div>
   </footer>
 
+{%- for src in scripts %}
+  <script src="{{ src }}"></script>
+{%- endfor %}
   <script src="main.js"></script>
 </body>
 </html>
