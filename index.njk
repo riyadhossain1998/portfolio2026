@@ -3,6 +3,9 @@ layout: layouts/base.njk
 nav: home
 permalink: /index.html
 pageTitle: "Riyad Hossain | UX Designer & Client Success Specialist"
+scripts:
+  - vendor/d3.min.js
+  - graph.js
 ---
   <!-- =============================================
        HERO
@@ -31,10 +34,31 @@ pageTitle: "Riyad Hossain | UX Designer & Client Success Specialist"
        ============================================= -->
   <section id="work" class="work">
     <div class="section-header reveal">
-      <h2 class="section-title">Case Studies</h2>
+      <h2 class="section-title">Work</h2>
       <span class="section-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#m-node"/></svg>Selected Work</span>
     </div>
 
+    <!-- The map is drawn by graph.js from the JSON below, which is built
+         from content/ like the list underneath it. It stays hidden
+         until it has drawn, so without JavaScript the list is the
+         whole section. -->
+    <div class="work-map" id="work-map" hidden>
+      <p class="work-map-intro">Each circle is a project. It sits inside the kinds of work it involves, so a project that mixes disciplines lands between them. Lines join related work. Pick one to see it, or drag it around.</p>
+      <div class="work-map-chips" role="group" aria-label="Show one kind of work">
+        <button type="button" class="work-map-chip" data-region="all" aria-pressed="true">All work</button>
+        <button type="button" class="work-map-chip" data-region="uiux" aria-pressed="false">UI/UX</button>
+        <button type="button" class="work-map-chip" data-region="programming" aria-pressed="false">Programming</button>
+        <button type="button" class="work-map-chip" data-region="illustration" aria-pressed="false">Illustration</button>
+        <button type="button" class="work-map-chip" data-region="gaming" aria-pressed="false">Gaming</button>
+      </div>
+      <div class="work-map-stage">
+        <div class="work-map-canvas" role="img"></div>
+        <aside class="work-map-card" aria-live="polite"></aside>
+      </div>
+      <script type="application/json" id="work-map-data">{{ collections.caseStudies | graphItems(collections.artworks) | jsonScript | safe }}</script>
+    </div>
+
+    <h3 class="work-list-title">All case studies</h3>
     <div class="project-list">
 {%- for p in collections.caseStudies %}
 {%- set d = p.data %}

@@ -100,6 +100,15 @@ does not.
 
 ### Scripts
 
+`graph.js` draws the work map at the top of the home page's Work section with
+D3 (self-hosted at `vendor/d3.min.js`, v7.9.0). Its data is written into the
+page at build time from `content/`, the same items as `/content/projects.json`,
+so a project's `regions` and `related` fields decide where it sits and what it
+links to. Regions are UI/UX, Programming, Illustration and Gaming; an item with
+no regions is left off the map but stays in the case study list. The map stays
+hidden until it has drawn, so without JavaScript the list is the whole section.
+Pages opt into extra scripts with a `scripts:` list in their front matter.
+
 `main.js` runs on `DOMContentLoaded` and initializes four independent
 behaviours. Each one does nothing when the elements it targets are absent, so
 the same file is safe to load on every page.

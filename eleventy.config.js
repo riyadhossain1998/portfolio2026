@@ -1,7 +1,7 @@
 // Eleventy builds the site into _site/. Content lives in content/,
 // page templates in _includes/. See README.md for how to edit content.
 
-const PASSTHROUGH = ["style.css", "pages.css", "main.js", "avatar.svg", "CNAME", "images"];
+const PASSTHROUGH = ["style.css", "pages.css", "main.js", "graph.js", "vendor", "avatar.svg", "CNAME", "images"];
 
 export default function (eleventyConfig) {
   for (const path of PASSTHROUGH) eleventyConfig.addPassthroughCopy(path);
@@ -25,6 +25,8 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v, null, 2));
+  // JSON safe to inline in a <script> block.
+  eleventyConfig.addFilter("jsonScript", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
   eleventyConfig.addFilter("stripSlash", (url) => (url || "").replace(/^\//, ""));
   // Relative path for the site's own pages and images, so links keep the
   // exact form the hand-written pages used (project1.html, images/...).
